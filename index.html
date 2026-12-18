@@ -24128,17 +24128,22 @@ function compareDurations(data,texts,edits,emit){
    const number=numberCN(m[1]),unit=unitOf(m[2]);
    const idx=m.index,pre=t.slice(end,idx),next=t.slice(idx+m[0].length,idx+m[0].length+12);
    end=idx+m[0].length;
-   if((unit==='年'&&number>1900)||/(?:\d年|\d月|\d[.\/-])$/.test(pre)||/^(?:份|前开标|后开标)/.test(next)||/^(?:年|月)$/.test(m[2])&&/^\d/.test(next)||/^(?:月|日)$/.test(m[2])&&/^\d+[月日]/.test(next))continue;
-   const mentions=pre.match(subject)||pre.match(/[一-龥]{2,6}(?:有效期|期限)/g)?.map(x=>x.replace(/^(本项目|本标段|根据|规定|实际|约定|其中|项目|文件|要求|招标人|投标人)+/,''));
+   if((unit==='日'&&m[2]==='日'&&/^(?:期|历|志|程|报|常)/.test(next))||(unit==='年'&&number>1900)||/(?:\d年|\d月|\d[.\/-])$/.test(pre)||/^(?:份|前开标|后开标)/.test(next)||/^(?:年|月)$/.test(m[2])&&/^\d/.test(next)||/^(?:月|日)$/.test(m[2])&&/^\d+[月日]/.test(next))continue;
+   const clause=pre.split(/[。;!?]/).at(-1);
+   const mentions=clause.match(subject)||clause.match(/[一-龥]{2,6}(?:有效期|期限)/g)?.map(x=>x.replace(/^(本项目|本标段|根据|规定|实际|约定|其中|项目|文件|要求|招标人|投标人)+/,''));
 
-   let key=(custom&&pre.includes(custom))?custom:mentions?.at(-1)||'';
+   let key=(custom&&clause.includes(custom))?custom:mentions?.at(-1)||'';
+   if(key){
+    const trailing=clause.slice(clause.lastIndexOf(key)+key.length);
+    if(/终止|到期|期满|届满|结束后|满后|届至|到期前|届满前|解除申请|证书颁发|返还申请/.test(trailing)){last='';continue;}
+   }
    if(!key&&last&&(/(?:实际|仅|只有|现为|调整为|本项目|但|改为|约定|规定|要求|执行|限为)/.test(pre)||prior)&&pre.length<45&&!/其他项目|另一标段/.test(pre))key=last;
    if(!key&&/(?:规定|要求|标准|最低|最短|不得少于|至少)/.test(pre))key='本段约定期限';
    if(!key&&i>0&&/^(?:但|而|实际|本项目实际|现约定)/.test(pre)&&groups.get('本段约定期限')?.at(-1)?.idx===i-1)key='本段约定期限';
    if(!key)continue;
    if(key==='服务期限')key='服务期';
    last=key;
-   const context=pre.slice(-45);
+   const context=clause.slice(-45);
    const start=/(?:自|从|以)([^。;,]{1,22}?)(?:之日起|之日算起|日起算|日起|起算|时起|为起点|开始计算|起)/.exec(context)?.[1]||'';
    const minimum=/(?:不得少于|不少于|不得低于|不低于|至少|最少|最短|下限|≥|>=)(?:为|是|:|须|应为|达到)*$/.test(context)||/^(及以上|以上)/.test(next);
    const maximum=/(?:不得超过|不超过|至多|最多|最长|上限|不多于|不得长于|≤|<=)(?:为|是|:|须|应为)*$/.test(context)||/^(以内|内|以下)/.test(next);
