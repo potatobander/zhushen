@@ -506,6 +506,165 @@ body[data-view=results] .foot{margin-top:28px}
  #dsReview .dsNote{padding:12px}
 }
 @media print{#dialog:has(#dsReview){display:none!important}}
+/* The same landscape frames each step. The form is kept in normal page flow. */
+.hero.guideHero{min-height:0;padding:48px 0 108px}
+.hero.guideHero:before{background-position:50% 60%}
+.guideHero h1{font-size:clamp(38px,3.7vw,62px);letter-spacing:-.035em;line-height:1.26}
+.intakeSteps{width:fit-content;max-width:100%;margin:24px auto 0;display:flex;padding:10px 22px;align-items:center;justify-content:center;list-style:none;gap:0;background:#ffffffbd;border:1px solid #ffffffd9;backdrop-filter:blur(17px);border-radius:100px}
+.intakeSteps li,.intakeSteps button{display:flex;align-items:center;gap:9px;color:#62646d;white-space:nowrap;font-size:15px;line-height:1.5}
+.intakeSteps li+li:before{content:"";width:clamp(24px,3.9vw,60px);height:1px;background:#c0c8ce;margin:0 12px 0 21px}
+.intakeSteps li span{display:grid;place-items:center;flex-shrink:0;font-size:13px;line-height:1;font-weight:600;height:23px;width:23px;border:1px solid #a0a8af;border-radius:50%}
+.intakeSteps li[aria-current]{font-weight:600;color:#005abb}
+.intakeSteps li[aria-current] span{background:#0071e3;color:white;border-color:#0071e3}
+.intakeSteps li.done button{color:#0064c5}.intakeSteps .done span{background:#e4f2ff;border-color:#aacff8}
+.intakeSteps li span svg{width:16px;stroke-width:2.3}
+.intakeCard{position:relative;z-index:1;width:100%;margin:-72px auto 0;padding:34px 40px 38px;background:#fff;box-shadow:0 12px 38px #2436530b,0 2px 5px #0a274309;border-radius:28px}
+.intakeCard h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.035em}
+.intakeCard h2:focus{outline:none}
+.intakeSub,.fieldHeader p,.filePad p,.localCaption{font-size:14px;color:#64646b}
+.intakeSub{margin-top:6px}
+.leadLine,.intakeActions,.extras,.fieldHeader,.selectedScene,.intakeMessage,.localCaption{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.leadLine,.intakeActions{justify-content:space-between}
+.startLink.plain{min-height:32px;gap:6px;font-size:14px}
+.startLink .icon{width:17px;height:17px}
+.profileGrid,.intakeFields,.coverageGrid,.intakeRecap{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.profileGrid{margin-top:25px}
+.profileBox{padding:22px;gap:17px;justify-content:flex-start;text-align:left;border:1px solid #e2e3e8;border-radius:18px;white-space:normal;background:#fff;min-height:106px}
+.profileBox.awardBox{grid-column:1/-1;min-height:94px}
+.profileBox:hover:enabled,.profileBox:focus-visible{background:#f5faff;border-color:#3795ec;box-shadow:0 3px 15px #0071e30c}
+.profileBox:active:enabled{transform:scale(.993)}
+.profileBox>.icon{margin-left:auto;color:#777982;width:17px}
+.profileBox:hover>.icon{color:var(--blue)}
+.sceneIcon,.dropIcon{width:49px;height:49px;display:grid;place-items:center;background:#eaf4ff;color:#006bd7;border-radius:15px;flex-shrink:0}
+.sceneIcon .icon{width:26px;height:26px;stroke-width:1.55}
+.sceneText,.scopeChoice>span{display:grid;gap:5px}
+.sceneText strong{font-size:18px;color:var(--text);letter-spacing:-.025em}
+.sceneText>span,.scopeChoice span span{font-size:14px;color:#686970;font-weight:400;line-height:1.55}
+.selectedScene{margin:17px 0 25px;padding:14px 18px;border-radius:14px;background:#f1f7fe;font-size:14px;color:#415268;gap:6px 18px}
+.activeProfile{color:#055fab;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.fieldHeader{gap:5px 16px;margin-bottom:13px}
+.fieldHeader p{font-size:13px}
+.intakeFields,.coverageGrid,.intakeRecap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.intakeFields{gap:16px 20px}
+.intakeFields .field>span{display:flex;align-items:center;gap:7px;min-height:21px;font-size:14px;font-weight:500;color:#313137}
+.intakeFields small,.scopeSet legend small{font-size:11.5px;font-weight:500;color:#0562b2;background:#edf5ff;padding:1px 7px;border-radius:6px;line-height:1.6}
+.intakeFields select,.intakeFields input{font-size:15px}
+.intakeFields .field:has(#field-case_fixed_price_payment_profile){grid-column:1/-1}
+.scopeSet{padding:0;min-width:0;margin:27px 0 0;border:0}
+.scopeSet legend{font-size:17px;font-weight:600;padding:0;margin-bottom:13px}
+.scopeSet legend small{position:relative;bottom:2px;margin-left:5px}
+.scopeChoice{padding:13px 16px;display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid #d4d5da;border-radius:14px;transition:background .16s,border-color .16s}
+.scopeChoice input{width:17px;height:17px;margin:0;accent-color:#0071e3;flex-shrink:0;cursor:pointer}
+.scopeChoice input:focus{box-shadow:none}
+.scopeChoice:has(input:focus-visible){outline:3px solid #0071e33d;outline-offset:2px}
+.scopeChoice span span{font-size:13px}.scopeChoice>span{gap:2px}
+.scopeChoice:hover,.scopeChoice:has(input:checked){border-color:#0071e3;background:#f3f9ff}
+.scopeChoice:has(input:checked) strong{color:#005aaf}
+.intakeActions{margin-top:25px;border-top:1px solid var(--line);padding-top:22px}
+.extras{gap:7px 26px}
+.advance{min-height:46px;padding:11px 23px;font-size:16px}
+.intakeRecap{margin:18px 0 20px;background:#f6f7f9;border-radius:17px;padding:18px 24px;gap:14px}
+.intakeRecap dt{font-size:13px;color:#62646b;line-height:1.5}
+.intakeRecap dd{margin:2px 0 0;font-size:15px;font-weight:550;overflow-wrap:anywhere}
+.filePad{text-align:center;border:1.5px dashed #aabdd3;background:#fbfdff;padding:27px 12px;border-radius:18px}
+.filePad h3{font-size:20px;margin:11px auto 4px}
+.filePad .chosen{margin-top:0}.filePad .format{background:#e2f0ff;padding:6px 8px}
+.filePad .heroActions{margin-top:18px}.filePad .advance{min-width:150px;margin-top:16px}
+.dropIcon{margin:0 auto;width:46px;height:46px}.dropIcon .icon{width:24px;height:24px}
+.localCaption{justify-content:center;gap:5px;flex-wrap:nowrap;margin:14px 0 0;font-size:13px}
+.localCaption .icon{width:15px}
+.intakeMessage{padding:11px 16px;background:#eff6ff;color:#244f7c;border-radius:13px;margin:0 0 17px;font-size:14px;overflow-wrap:anywhere;gap:10px}
+.intakeMessage span{flex:1}
+.inlineWarn{margin:11px 0;color:#ae3f11;font-size:14px}
+.scopeSet.invalid .scopeChoice{border-color:#d87a47}
+#intakeDrag{display:none}
+body.dragging #intakeDrag{display:grid;place-items:center;position:fixed;inset:20px;z-index:50;pointer-events:none;background:#ffffffed;backdrop-filter:blur(12px);font-size:22px;text-align:center;font-weight:550;border-radius:25px;border:2px dashed #0071e3;color:#0066cc}
+body[data-view=start] .dimensions{padding:48px 0}
+@media (max-width:980px){
+ .intakeCard{padding:28px}
+ .profileBox{gap:13px;padding:18px}
+ .sceneText strong{font-size:16px}.sceneText>span{font-size:13px}
+ .sceneIcon{width:42px;height:42px;border-radius:13px}
+ .intakeFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scopeChoice{padding:12px;gap:7px}.scopeChoice strong{font-size:14px}
+ .intakeRecap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hero.guideHero{padding:33px 0 75px}
+ .guideHero h1{font-size:clamp(28px,7.6vw,40px)}
+ .intakeSteps{padding:8px 15px;margin-top:18px}
+ .intakeSteps li,.intakeSteps button{gap:6px;font-size:13px}
+ .intakeSteps li+li:before{width:16px;margin:0 4px 0 10px}
+ .intakeSteps li span{height:20px;width:20px;font-size:11px}
+ .intakeCard{margin-top:-48px;border-radius:23px;padding:23px}
+ .intakeCard h2{font-size:22px}
+ .profileGrid,.coverageGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .profileGrid{margin-top:17px}
+ .profileBox,.profileBox.awardBox{min-height:80px;padding:14px;gap:12px;border-radius:15px}
+ .profileBox>.icon{width:15px}
+ .sceneText{gap:3px}
+ .intakeSub,.selectedScene{font-size:13px}.selectedScene{margin:12px 0 17px;padding:12px 14px}
+ .scopeChoice{padding:12px 14px;gap:12px}
+ .scopeChoice>span{display:flex;align-items:baseline;gap:2px 13px;flex-wrap:wrap}
+ .intakeActions{margin-top:19px;padding-top:13px;gap:14px}
+ .intakeActions .advance,.extras{width:100%}
+ .extras{justify-content:space-between;gap:8px}
+ .intakeFields select,.intakeFields input{font-size:16px;min-width:0}
+ .filePad{padding:22px 10px}.filePad .heroActions{flex-wrap:wrap}
+ .leadLine{gap:5px}
+ .startLink.plain{font-size:13px;gap:4px}
+ .startLink .icon{width:15px}
+ .intakeRecap{padding:16px 14px;gap:12px}
+ .intakeRecap dt,.localCaption{font-size:12px}
+ .intakeRecap dd{font-size:14px}
+}
+@media(max-width:570px){
+ .hero.guideHero:before{background-position:50% 66%}
+ .intakeCard{padding:19px 16px}
+ .intakeCard h2{font-size:21px}
+ .intakeFields{grid-template-columns:minmax(0,1fr);gap:13px}
+ .intakeFields .field{gap:5px}
+ .scopeSet{margin-top:21px}
+ .scopeChoice>span{display:grid;gap:1px}
+ .scopeChoice span span{font-size:12px}
+ .fieldHeader p{font-size:12px}
+ .sceneText>span{font-size:12px}.sceneText strong{font-size:15px}
+ .profileBox,.profileBox.awardBox{padding:12px 10px;gap:10px}
+ .sceneIcon{width:36px;height:36px;border-radius:11px}.sceneIcon .icon{width:21px;height:21px}
+ .intakeSteps li+li:before{width:12px;margin:0 2px 0 8px}
+}
+@media(max-width:390px){
+ .intakeSteps{padding:8px 10px}.intakeSteps li,.intakeSteps button{font-size:12px;gap:4px}
+ .intakeSteps li+li:before{margin:0 1px 0 5px;width:9px}
+ .profileBox>.icon{display:none}.intakeCard{padding:16px 13px}
+ .intakeCard h2{font-size:19px}.startLink.plain{font-size:12px}
+}
+
+.guideHero .heroInner{animation:none}
+.guideHero:not(.guideStep1){padding:28px 0 95px}
+.guideHero:not(.guideStep1) h1{font-size:clamp(32px,2.9vw,48px)}
+.guideHero:not(.guideStep1) .intakeSteps{margin-top:17px}
+@media(min-width:981px) and (max-height:840px){
+ .guideHero:not(.guideStep1){padding:24px 0 91px}
+ .guideHero:not(.guideStep1) h1{font-size:34px}
+ .guideHero:not(.guideStep1) .intakeSteps{margin-top:12px;padding:7px 18px}
+ .intakeCard{padding:24px 34px 26px}
+ .intakeCard h2{font-size:24px}
+ .selectedScene{margin:13px 0 18px;padding:12px 16px}
+ .fieldHeader{margin-bottom:9px}.intakeFields{row-gap:10px}
+ .scopeSet{margin-top:18px}.scopeSet legend{margin-bottom:9px}
+ .intakeActions{padding-top:15px;margin-top:18px}
+ .scopeChoice{padding:10px 14px}
+ .intakeFields .field:has(#field-case_fixed_price_payment_profile){display:flex;align-items:center;flex-direction:row;gap:20px}
+ #field-case_fixed_price_payment_profile{width:auto;min-width:240px;height:38px}
+}
+@media(max-width:760px){
+ .guideHero:not(.guideStep1){padding:22px 0 66px}
+ .guideHero:not(.guideStep1) h1{font-size:clamp(26px,7.4vw,36px)}
+ .guideHero:not(.guideStep1) .intakeSteps{margin-top:14px}
+ .intakeRecap>div:has(>dt):last-child:nth-child(odd){grid-column:1/-1}
+ .extras .plain{min-height:40px}
+}
 
 .tableView{font-size:14px;line-height:1.6;min-width:0;color:#1d1d1f}
 .tableTop,.scoreTop,.tableOps,.tableLinks,.tFilters,.scoreLabels,.tTags{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -26112,7 +26271,7 @@ const opt=(value,text,selected)=>`<option value="${h(value)}" ${selected?'select
 function button(action,label,icon='',cls='',value='') {
   return `<button type="button" data-do="${action}" data-value="${h(value)}" class="${cls}">${icon?ic(icon):''}${h(label)}</button>`;
 }
-const session={screen:'start',scenario:'dy',edits:{},file:null,data:null,analysis:null,manual:{},reviews:{},tab:'issues',filter:'',term:'',risk:'',page:1,libCat:'',libTerm:'',busy:false};
+const session={screen:'start',scenario:'works',edits:{},file:null,data:null,analysis:null,manual:{},reviews:{},tab:'issues',filter:'',term:'',risk:'',page:1,libCat:'',libTerm:'',busy:false};
 let toastTimer;
 function toast(msg) {
   $('toast').textContent=msg;
@@ -26167,33 +26326,15 @@ function valueOfField(k,input) {
 }
 function uploadHTML(){
  const file=session.file;
- if(!file)return `<p class="intro">${deepSource()?'请选择与原文链接对应的文件，审查后会自动定位。':'核对期限，识别模糊条款，点击风险查看原文。'}</p>
- <div class="heroActions">${button('pick','选择文件','upload','primary')}${button('demo','体验示例','','outline')}</div>
- <p class="support">支持 PDF、中文扫描件与 Word（.docx）· 可直接拖入</p>`;
  const isPDF=/\.pdf$/i.test(file.name);
  return `<div class="chosen"><span class="format">${isPDF?'PDF':'W'}</span><strong title="${h(file.name)}">${h(file.name)}</strong><button class="remove plain" data-do="remove" aria-label="移除文件" title="移除文件">${ic('close')}</button></div>
  <div class="heroActions">${button('run','开始审查','run','primary')}${button('pick','更换文件','','outline')}</div>
- <p class="support">${session.demo?'教学示例':/定标报告/.test(file.name)?'定标报告 · 将按正文识别':'本地文件'}　·　${formatSize(file.size)}</p>`;
+ <p class="support">${session.demo?'教学示例':intake.profile==='award'?'定标报告':'招标文件'}　·　${formatSize(file.size)}</p>`;
 }
 function startPage(error='') {
   nav('start');
   clearTimeout(toastTimer);$('toast').hidden=true;
-  app.innerHTML=`<section class="hero" id="drop" aria-label="选择或拖入招标文件">
-    <div class="heroInner">
-      <h1>招标文件合规审查</h1>
-      ${uploadHTML()}
-      ${error?'<div role="alert" class="error">'+h(error)+'</div>':''}
-    </div>
-    <div class="dragState">${ic('upload')}<strong>松开即可添加文件</strong></div>
-  </section>
-  <div class="landingBody">
-   <section class="preferences" aria-label="审查设置">
-    <div class="setting">${ic('building')}<label class="field">审查场景${selection('scenario',Object.entries(scenarioNames),session.scenario,'审查场景')}</label></div>
-    <div class="setting">${ic('owner')}${fieldControl('owner_type')}</div>
-    <div class="setting when">${ic('calendar')}<label class="field">发标日期<span class="dateSlot"><input type="date" id="field-tender_date" value="${h(ctxValue('tender_date'))}" aria-label="发标日期"><span class="dayValue"></span></span></label></div>
-    ${button('conditions','更多条件','sliders','plain more')}
-   </section>
-   <div class="quickReview"><span>招标文件或定标报告可自动识别。扫描件在本机识别，首次使用在线版需加载组件。</span>${button('setTime','添加期限对照','calendar','plain green small')}</div>
+  app.innerHTML=intakeView(error)+`<div id="intakeDrag" aria-hidden="true"></div>
    <section class="dimensions"  aria-label="审查范围">
     <div class="split rule-head"><h2>审查范围<span>五个维度，${LIB.rules.length} 条规则。</span></h2><button data-do="rules" class="plain green">浏览规则库${ic('arr')}</button></div>
     <div class="tilegrid">${categories.map((c,i)=>`<button class="tile" data-do="category" data-value="${c}">
@@ -26203,26 +26344,12 @@ function startPage(error='') {
    </section>
    <div class="foot"><span>${ic('lock')}默认本机处理 · DeepSeek 仅发送你确认的文字</span><span>规则库 v${LIB.schema_version}　依据核对日 ${LIB.as_of}</span></div>
   </div>`;
-  $('scenario').onchange=e=>{session.scenario=e.target.value;session.pickedScenario=true;session.edits={};startPage();};
-  const date=$('field-tender_date');
-  const echoDate=()=>{date.nextElementSibling.textContent=date.value?date.value.replaceAll('-',' / '):'自动识别';};
-  echoDate();
-  date.oninput=echoDate;
-  date.onclick=()=>{if(date.showPicker)try{date.showPicker();}catch(_){}};
-  for (const k of ['owner_type','tender_date']) $('field-'+k).onchange=e=>{const val=valueOfField(k,e.target);if(e.target.value==='?')session.edits[k]=null;else if(val==null){delete session.edits[k];e.target.value=ctxValue(k)??'';}else session.edits[k]=val;echoDate();};
-  const drop=$('drop');
-  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
-  drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over');};
-  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');acceptFile(e.dataTransfer.files);};
+  if(intake.step===2)attachIntake();
+  const title=$('intakeTitle');
+  title.tabIndex=-1;
+  if(intake.step>1)title.focus({preventScroll:true});
 }
-function acceptFile(files) {
-  if(!files.length)return;
-  if(files.length!==1)return startPage('一次请选择一份文件，附件可合并至同一文档后上传。');
-  if(!/\.(pdf|docx)$/i.test(files[0].name))return startPage('文件格式不支持。请选择 PDF 或 DOCX，旧版 DOC 请先另存为 DOCX。');
-  session.file=files[0];session.demo=false;
-  if(!session.pickedScenario&&session.scenario==='dy'&&!Object.keys(session.edits).length&&/(?:县|市|区).{0,40}项目/.test(session.file.name)&&!/德阳|第五代医院|旌阳/.test(session.file.name))session.scenario='works';
-  startPage();
-}
+function acceptFile(files){stageFile(files);}
 function showProgress() {
   nav('progress');
   clearTimeout(toastTimer);$('toast').hidden=true;
@@ -26243,7 +26370,7 @@ function rebuild() {
   session.analysis=analyze(session.data,session.scenario,session.edits,session.manual);
 }
 async function runAudit() {
-  if(session.busy||!session.file)return;
+  if(session.busy||session.screen!=='start'||!session.file||!checkIntake())return;
   session.busy=true;
   try {
     showProgress();
@@ -26294,6 +26421,7 @@ function ruleBody(rule,context=false) {
     <h3>例外及复核</h3><p>${h(rule.exception_and_review)}</p><h3>修改建议</h3><p>${h(rule.recommendation)}</p>`;
 }
 function changeSettings(){
+  if(!session.analysis)return showIntakeExtras();
   const options=contextKeys.filter(k=>k!=='regime'&&k!=='case_profile_enabled'&&k!=='document_kind');
   const primary=['mandatory_tender','owner_type','tender_date','planned_contract_date','government_procurement','government_procurement_works','government_invested','construction_contract','building_epc','case_fixed_price_payment_profile','province_code','city_code','complete_document'];
   const rest=options.filter(k=>!primary.includes(k));
@@ -26332,7 +26460,9 @@ function saveSettings(reset) {
   if(session.analysis){
     if(changed){session.reviews={};if(docKind(session.data,edits)!==session.analysis.ctx.document_kind)session.manual={};rebuild();session.tab=session.analysis.flags.length?'issues':'checks';resetFilters();}
     resultsPage();
-  } else startPage();
+  } else {
+    editIntake();
+  }
 }
 
 // Retrieval helps a reviewer navigate unclassified clauses. It never changes a fact.
@@ -27247,12 +27377,259 @@ async function resumeReview(){
  finally{session.busy=false;}
 }
 
+// Project intake gates the file picker and all analysis entry points.
+const profiles={
+ works:['一般建设工程招标','施工、设计、监理及其他工程项目','building'],
+ sc:['四川房建 EPC 招标','四川省房屋建筑与市政工程总承包','shield'],
+ goods:['政府采购货物或服务','独立采购的设备、材料或服务','wallet'],
+ dy:['德阳第五代医院 · EPC','课程案例，含任务 2-6 与 2-7 的专项条件','evaluation'],
+ award:['定标报告','核对公示时间、候选人报价、投票记录和定标理由','award']
+};
+function freshIntake(){
+ return {step:1,profile:'',confirmed:'',drafts:{},scope:''};
+}
+let intake=freshIntake();
+function intakeKey(){return JSON.stringify([intake.profile,intake.scope,session.scenario,session.edits]);}
+function intakeReady(){
+ return intake.step===3&&intake.profile&&intake.scope&&intake.confirmed===intakeKey();
+}
+function saveDraft(){
+ if(intake.profile)intake.drafts[intake.profile]={edits:{...session.edits},scope:intake.scope,linked:intake.linked};
+}
+function pickProfile(name){
+ if(!Object.hasOwn(profiles,name))return;
+ if(session.demo&&name!=='dy')clearDemoFile();
+ saveDraft();
+ const prior=intake.drafts[name];
+ intake.profile=name;
+ intake.scope=prior?.scope||'';intake.linked=prior?.linked||null;
+ session.scenario=name==='award'?'works':name;
+ session.edits={...prior?.edits,document_kind:name==='award'?'award':'tender'};
+ intake.step=2;intake.confirmed='';
+ startPage();
+}
+function editIntake(step=2){
+ intake.step=intake.profile?step:1;
+ intake.confirmed='';
+ startPage();
+}
+function intakeSteps(){
+ return '<ol class="intakeSteps" aria-label="审查准备进度">'+['选择场景','核对条件','导入文件'].map((label,i)=>{
+  const done=i+1<intake.step,active=i+1===intake.step;
+  const marker='<span>'+(done?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>':i+1)+'</span>';
+  return '<li '+(active?'aria-current="step"':'')+' class="'+(done?'done':'')+'">'+(done?'<button class="plain" data-do="'+(i===0?'backProfiles':'editIntake')+'">'+marker+label+'</button>':marker+label)+'</li>';
+ }).join('')+'</ol>';
+}
+function intakeProfiles(){
+ return `<div class="leadLine"><h2 id="intakeTitle">选择审查场景</h2>${session.file?'':button('demo','体验示例','demo','plain green startLink')}</div>
+  <p class="intakeSub">先核对项目条件，再选择 PDF 或 Word 文件。</p>
+  <div class="profileGrid">${Object.entries(profiles).map(([key,[title,description,art]])=>`<button type="button" data-do="profile" data-value="${key}" class="profileBox ${key==='award'?'awardBox':''}">
+   <span class="sceneIcon">${ic(art)}</span>
+   <span class="sceneText"><strong>${title}</strong><span>${description}</span></span>${ic('arr')}
+  </button>`).join('')}</div>`;
+}
+function intakeFields(){
+ if(intake.profile==='award')return [];
+ if(intake.profile==='goods')return ['owner_type','tender_date','planned_contract_date','above_procurement_threshold','comprehensive_scoring','prequalification_used'];
+ return ['owner_type','tender_date','planned_contract_date','mandatory_tender','government_invested','government_procurement',...(intake.profile==='dy'?['case_fixed_price_payment_profile']:[])];
+}
+const scopeChoices=[
+ ['full','文件和附件齐全','同时检查缺失条款'],
+ ['partial','只有部分材料','仅审查已提供的内容'],
+ ['unknown','暂不确定','完整性留待复核']
+];
+const intakeNotes={
+ works:'按工程招标规则审查。请根据公告或项目批复核对资金来源和采购方式。',
+ sc:'已预设四川省、房建市政 EPC。请按项目实际情况核对发包人和采购方式。',
+ dy:'已预设四川德阳、政府投资和政府采购工程。请核实任务版本、发包人及发标日期。',
+ goods:'按独立政府采购货物或服务审查。请核对采购限额和评标方式。',
+ award:'单独核对定标程序、候选人报价和定标理由。请备好公示记录、投票表及相关附件。'
+};
+function intakeCurrent(){
+ return '<span class="activeProfile">'+ic(profiles[intake.profile][2])+profiles[intake.profile][0]+(session.demo?' · 教学示例':'')+'</span>';
+}
+function clearDemoFile(){
+ session.file=null;session.demo=false;session.scenario='works';session.edits={};
+ intake=freshIntake();
+}
+function unstage(){
+ if(session.demo)clearDemoFile();
+ else session.file=null;
+ startPage();
+}
+function scopeChanged(code){
+ intake.scope=code;
+ session.edits.complete_document=code==='unknown'?null:code==='full';
+ $('scopeWarning').hidden=true;
+ $('coverageSet').classList.remove('invalid');
+}
+function presentCondition(k){
+ const preset=Object.hasOwn(presets[session.scenario],k)&&!Object.hasOwn(session.edits,k);
+ let html=fieldControl(k);
+ if(fields[k]?.type==='date')html=html.replace('type="date"','type="date" max="9999-12-31" min="0001-01-01"');
+ if(k==='owner_type')html=html.replace('自动识别或待确认','待确认');
+ const label=keyName(k);
+ const name=label;
+ return html.replace('>'+h(label),'><span>'+h(name)+'<small id="pre-'+k+'" '+(preset?'':'hidden')+'>场景预设</small></span>');
+}
+function datesReversed(){
+ const a=ctxValue('tender_date'),b=ctxValue('planned_contract_date');
+ return !!a&&!!b&&a>b;
+}
+function intakeForm(){
+ const award=intake.profile==='award';
+ return `<div class="leadLine"><h2 id="intakeTitle">核对项目条件</h2>${button('backProfiles','更换场景','back','plain green startLink')}</div>
+ <div class="selectedScene">${intakeCurrent()}<span>${intakeNotes[intake.profile]}</span></div>
+ <form id="projectIntake" novalidate>
+ ${award?'':`<div class="fieldHeader"><h3>项目基本信息</h3><p>日期可留空。系统会尝试从原文识别，无法确认的条件保留待补证。</p></div>
+ <div class="intakeFields">${intakeFields().map(presentCondition).join('')}</div>
+ <p class="inlineWarn" role="status" id="dateNotice" ${datesReversed()?'':'hidden'}>拟签约日期早于发标日期，请核对日期和文件版本。</p>`}
+ <fieldset id="coverageSet" class="scopeSet" aria-describedby="scopeWarning">
+  <legend>材料是否完整？<small>必选</small></legend>
+  <div class="coverageGrid">${scopeChoices.map(([v,t,n])=>`<label class="scopeChoice"><input type="radio" required name="coverage" value="${v}" ${intake.scope===v?'checked':''}><span><strong>${t}</strong><span>${award&&v==='full'?'含公示记录和投票附件':n}</span></span></label>`).join('')}</div>
+  <div id="scopeWarning" role="alert" class="inlineWarn" hidden>请选择材料范围。还没核实附件时，可选“暂不确定”。</div>
+ </fieldset>
+ <div class="intakeActions"><div class="extras">
+ ${award?'':button('conditions','更多项目条件','sliders','plain green startLink')}
+ ${button('setTime',session.edits.duration_term?'修改期限对照':'添加期限对照','calendar','plain green startLink')}
+ </div><button type="submit" data-do="confirmIntake" class="primary advance">确认条件，下一步 ${ic('arrow')}</button></div>
+ </form>`;
+}
+function trackCondition(el,k){
+ const v=valueOfField(k,el);
+ if(el.value==='?')session.edits[k]=null;
+ else if(v==null)delete session.edits[k];
+ else session.edits[k]=v;
+ if(k==='government_procurement'){
+  const edits=session.edits;
+  if(edits[k]===false||edits[k]===null){
+   if(!intake.linked)intake.linked={previous:edits.government_procurement_works};
+   edits.government_procurement_works=edits[k];
+  }else if(intake.linked){
+   if(intake.linked.previous===undefined)delete edits.government_procurement_works;
+   else edits.government_procurement_works=intake.linked.previous;
+   intake.linked=null;
+  }
+ }
+ const preset=Object.hasOwn(presets[session.scenario],k)&&!Object.hasOwn(session.edits,k);
+ if(preset)el.value=String(ctxValue(k));
+ if($('pre-'+k))$('pre-'+k).hidden=!preset;
+}
+function attachIntake(){
+ for(const k of intakeFields()){
+  const el=$('field-'+k);
+  const update=()=>{
+   trackCondition(el,k);
+   const d=$('dateNotice');
+   if(d)d.hidden=!datesReversed();
+  };
+  el.onchange=update;
+  if(el.tagName!=='SELECT')el.oninput=update;
+ }
+ for(const input of document.querySelectorAll('[name=coverage]'))input.onchange=()=>scopeChanged(input.value);
+ $('projectIntake').onsubmit=e=>{e.preventDefault();confirmIntake();};
+}
+function confirmIntake(){
+ if(intake.step!==2||!intake.profile)return;
+ for(const k of intakeFields()){
+  const el=$('field-'+k);
+  if(!el.reportValidity())return;
+ }
+ if(!intake.scope){
+  $('scopeWarning').hidden=false;
+  $('coverageSet').classList.add('invalid');
+  $('coverageSet').querySelector('input').focus();
+  return;
+ }
+ saveDraft();
+ intake.confirmed=intakeKey();intake.step=3;
+ startPage();
+}
+function reviewValues(){
+ const values=[['审查场景',profiles[intake.profile][0]],['材料范围',scopeChoices.find(x=>x[0]===intake.scope)?.[1]]];
+ for(const k of intakeFields()){
+  const v=ctxValue(k);
+  values.push([keyName(k),v!=null?showVal(k,v):Object.hasOwn(session.edits,k)?'暂不确认':fields[k]?.type==='date'?'从原文识别':k==='owner_type'?'待确认':'识别或待确认']);
+ }
+ const extra=Object.keys(session.edits).filter(k=>!intakeFields().includes(k)&&!Object.hasOwn(timeFields,k)&&!['complete_document','document_kind'].includes(k));
+ for(const k of extra)values.push([keyName(k),showVal(k,session.edits[k])]);
+ if(session.edits.duration_term)values.push(['期限对照',session.edits.duration_term+' '+session.edits.duration_dir+session.edits.duration_limit+session.edits.duration_unit]);
+ return values.map(([k,v])=>`<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('');
+}
+function intakeUpload(){
+ const file=session.file;
+ const mismatch=file&&(intake.profile==='award'?/招标文件/.test(file.name):/定标报告/.test(file.name));
+ return `<div class="leadLine"><h2 id="intakeTitle">导入审查文件</h2>${button('editIntake','修改条件','sliders','plain green startLink')}</div>
+ <dl class="intakeRecap">${reviewValues()}</dl>
+ ${datesReversed()?'<p class="inlineWarn">拟签约日期早于发标日期，请核实项目时间。</p>':''}
+ ${mismatch?'<p class="intakeMessage">文件名与所选场景可能不符。请核对场景，继续将按已确认的类型审查。'+button('backProfiles','更换场景','','plain green small')+'</p>':''}
+ <div class="filePad" id="drop">
+ ${file?uploadHTML():`<span class="dropIcon">${ic('upload')}</span><h3>将文件拖到这里</h3><p>支持 PDF、中文扫描件和 Word（.docx），每次一份。</p>${button('pick','选择文件','','primary advance')}`}
+ </div><p class="localCaption">${ic('lock')} 文件在本机读取。在线版首次识别扫描件时会加载识别组件。</p>`;
+}
+function intakeView(error){
+ const step=intake.step;
+ const staged=session.file&&step!==3?`<div class="intakeMessage" role="status">${ic('file')}<span>已暂存${session.demo?'教学示例':'文件'}“${h(session.file.name)}”，完成条件确认后再读取。</span>${button('remove','移除','','plain green small')}</div>`:'';
+ return `<section class="hero guideHero guideStep${step}"><div class="heroInner">
+  <h1>招标文件合规审查</h1>${intakeSteps()}</div></section>
+ <div class="landingBody"><section class="intakeCard" aria-labelledby="intakeTitle">
+ ${deepSource()?'<p class="intakeMessage">原文定位链接已就绪。请先核对原项目条件，再选择同一份文件。完成审查后将自动定位。</p>':''}${staged}
+ ${error?'<p role="alert" class="inlineWarn">'+h(error)+'</p>':''}
+ ${step===1?intakeProfiles():step===2?intakeForm():intakeUpload()}
+ </section>`;
+}
+function checkIntake(){
+ if(session.screen!=='start')return false;
+ if(intakeReady())return true;
+ if(!session.analysis){editIntake();toast('请先选择场景并确认项目条件');}
+ return false;
+}
+function stageFile(files){
+ if(session.busy||session.screen!=='start'||!files?.length)return;
+ if(files.length!==1)return startPage('一次请选择一份文件。');
+ if(!/\.(pdf|docx)$/i.test(files[0].name))return startPage('请使用 PDF 或 DOCX 文件。旧版 Word 文件请先另存为 DOCX。');
+ if(session.demo)clearDemoFile();
+ session.file=files[0];session.demo=false;
+ startPage();
+}
+function fileDrag(e){
+ return session.screen==='start'&&!dlg.open&&Array.from(e.dataTransfer?.types||[]).includes('Files');
+}
+document.addEventListener('dragover',e=>{
+ if(!fileDrag(e))return;
+ e.preventDefault();
+ document.body.classList.add('dragging');
+ $('intakeDrag').textContent=intakeReady()?'松开即可添加文件':'松开暂存文件，确认条件后再读取';
+});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging');});
+document.addEventListener('drop',e=>{
+ document.body.classList.remove('dragging');
+ if(!fileDrag(e))return;
+ e.preventDefault();
+ stageFile(e.dataTransfer.files);
+});
+
+function showIntakeExtras(timeOnly=false){
+ if(intake.step!==2||!intake.profile)return;
+ const core=['province_code','city_code','building_epc','construction_contract','government_procurement_works','package_budget_cny','case_fixed_price_payment_profile'];
+ const hidden=new Set(['regime','case_profile_enabled','document_kind','complete_document',...intakeFields()]);
+ const group=keys=>'<div class="settingsGrid">'+keys.map(k=>fieldControl(k,ctxValue(k),'ctx-')).join('')+'</div>';
+ const relevant=core.filter(k=>!(intake.linked&&k==='government_procurement_works')&&!hidden.has(k)&&!(k==='case_fixed_price_payment_profile'&&intake.profile!=='dy')&&!(intake.profile==='goods'&&['building_epc','construction_contract','government_procurement_works'].includes(k)));
+ const other=contextKeys.filter(k=>!core.includes(k)&&!hidden.has(k));
+ modal(timeOnly?'添加期限对照':'更多项目条件',timePanel()+(timeOnly?'':`
+  <h3>地区与采购信息</h3><p class="small aux">省、市使用六位行政区划代码。未知可留空，四川省为 510000，德阳市为 510600。</p>${group(relevant)}
+  <details><summary>政策、担保和评标条件（${other.length} 项）</summary>${group(other)}</details>`),
+  button('close','取消','','mini')+button('applySettings','保存条件','','primary mini'));
+ if(timeOnly){$('durationEdit').open=true;$('duration_term').focus();}
+ dlg.querySelectorAll('[id^=ctx-]').forEach(el=>el.onchange=()=>el.dataset.edited='1');
+}
+
 function helpPage(){
  modal('使用说明',`<h3>开始一次审查</h3>
- <p>选择本机 DOCX、文字 PDF 或中文扫描 PDF，核对审查场景、发包人和日期，点击“开始审查”。可先点击“体验示例”，查看人为设置的资格门槛、评分合计差异和支付问题。</p>
+ <p>先选择招标场景或定标报告。核对系统列出的预设，选择材料范围，点击“确认条件，下一步”。然后选择 DOCX 或 PDF，点击“开始审查”。提前拖入的文件会等到确认后再读取。点“体验示例”可用教学文件练习。</p>
  <h3>核对项目条件</h3><p>德阳医院场景按政府投资、事业单位发包、依法必须招标的政府采购工程预设。请核实资金性质、适用政策、招标与拟签约时点。任务 2-6 与 2-7 的方案不同，采用任务 2-7 固定总价方案时请在项目条件中确认。</p>
  <h3>按事项对照期限</h3><p>点“添加期限对照”，填写原文中的事项、单位、方向和规定值。可补充起算文字与出处。正文也会交叉检查上下限与项目约定。未提供依据时不会把三个月当成普遍时限，月、自然日和工作日不会直接互换。</p>
- <h3>定标报告和原文</h3><p>按正文自动识别文件类型，可在项目条件中切换。报告使用独立规则，不采用医院预设。先核对是否适用四川评定分离机制与地方细则。点击风险中的“定位原文”查看高亮扫描页、文字页或 Word 段落。跨条款的依据可分别打开。复制定位链接后需在同版本工具中再次选择完全相同的原文件。</p>
+ <h3>定标报告和原文</h3><p>请在第一步选择定标报告。审查后可在项目条件中切换类型或按正文自动识别。报告使用独立规则，不采用医院预设。先核对是否适用四川评定分离机制与地方细则。点击风险中的“定位原文”查看高亮扫描页、文字页或 Word 段落。跨条款的依据可分别打开。复制定位链接后需在同版本工具中再次选择完全相同的原文件。</p>
  <h3>阅读结果</h3><p>风险按触发位置统计。带原文的待补证线索另列。逐条审查包含全部规则，未检出仅代表已提取的事实没有触发该规则。可查阅依据，补录事实或填写人工结论。修改项目条件后需重新复核。</p>
  <h3>表格分析与 DeepSeek 复核</h3><p>有网格的 PDF 可按单元格合并续行，点击页码核对原表。无明确分值或分项不完整时请人工核算。签章与空白样表等仍保留在原文条款中。点“DeepSeek 复核”可选取表项或原文，核对遮蔽后的预览，输入自己的 API Key，点“同意并发送”后才会将勾选文字和行号发送给 DeepSeek，可能产生费用。密钥不保存。模型意见须人工确认，不计入自动风险数。</p>
  <h3>导出与隐私</h3><p>导出 Word、打印为 PDF 或下载结构化 JSON。默认在本机处理，在线版首次识别扫描页时从本站读取约 26 MB 模型与组件，网站不接收待审文件。依据链接会访问外部网站。刷新或关闭网页会丢失本次记录。请先导出 JSON，下次审查同一文件后点结果页底部的“恢复复核记录”。导出文件含原文，请妥善保存。</p>
@@ -27264,20 +27641,28 @@ function helpPage(){
  button('sample','下载示例 DOCX','download','mini secondary')+button('close','知道了','','mini primary'));
 }
 function clearSession(){
- viewer.close();clearSource();dlg.close();Object.assign(session,{scenario:'dy',pickedScenario:false,edits:{},file:null,demo:false,data:null,analysis:null,manual:{},reviews:{},aiNotes:[],reviewer:'',tab:'issues'});
+ intake=freshIntake();
+ viewer.close();clearSource();dlg.close();Object.assign(session,{scenario:'works',edits:{},file:null,demo:false,data:null,analysis:null,manual:{},reviews:{},aiNotes:[],reviewer:'',tab:'issues'});
  dlg.replaceChildren();$('printArea').replaceChildren();$('picker').value='';resetFilters();startPage();
 }
 async function act(action,v){
  switch(action){
  case 'home':return session.analysis?resultsPage():startPage();
- case 'pick':$('picker').click();break;
- case 'remove':session.file=null;session.demo=false;startPage();break;
+ case 'profile':return pickProfile(v);
+ case 'backProfiles':return editIntake(1);
+ case 'editIntake':return editIntake();
+ case 'pick':if(checkIntake())$('picker').click();break;
+ case 'remove':return unstage();
  case 'demo':case 'sample':{
    session.busy=true;
    try{
     const file=await demoFile();
     if(action==='sample')downloadBlob(file,file.name);
-    else{Object.assign(session,{file,demo:true,scenario:'dy',pickedScenario:false,edits:{}});startPage();}
+    else{
+     intake=freshIntake();
+     Object.assign(session,{file,demo:true,scenario:'dy',edits:{}});
+     pickProfile('dy');
+    }
    }finally{session.busy=false;}
    break;
  }
@@ -27285,7 +27670,7 @@ async function act(action,v){
    if(!Object.keys(session.reviews).length&&!Object.keys(session.manual).length&&!session.aiNotes?.length)return clearSession();
    return modal('新建审查','<p>当前校正、人工与 AI 复核记录将清除，请确认需要留存的内容已导出。</p>',button('close','返回')+button('clear','清除并新建','','primary'));
  case 'clear':return clearSession();
- case 'setTime':changeSettings();$('durationEdit').open=true;$('duration_term').focus();return;
+ case 'setTime':if(!session.analysis)return showIntakeExtras(true);changeSettings();$('durationEdit').open=true;$('duration_term').focus();return;
  case 'conditions':return changeSettings();
  case 'applySettings':case 'defaults':return saveSettings(action==='defaults');
  case 'run':return runAudit();
